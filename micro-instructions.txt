@@ -1,0 +1,81 @@
+Immediate Load
+
+1 - [prc++] -> accumulator
+
+Immediate Store
+
+1 - accumulator -> [prc++]
+
+### direct load
+
+1 - [prc++] -> addr_high
+2 - [prc++] -> addr_low
+3 - [addr] -> accumulator
+
+### direct store
+
+1 - [prc++] -> addr_high
+2 - [prc++] -> addr_low
+3 - accumulator -> [addr]
+
+### indirect load
+
+1  - prc_low -> addr_low -> [stack_ptr--]
+2  - prc_high -> addr_high -> [stack_ptr], ++prc
+3  - [prc] -> prc_low
+4  - [addr] -> prc_high
+5  - [prc++] -> addr_high
+6  - [prc++] -> addr_low
+7  - [stack_ptr++] -> prc_high
+8  - [stack_ptr] -> prc_low
+9  - [addr] -> accumulator, ++prc
+10 - ++prc
+
+### indirect store
+
+1  - prc_low -> addr_low -> [stack_ptr--]
+2  - prc_high -> addr_high -> [stack_ptr], ++prc
+3  - [prc] -> prc_low
+4  - [addr] -> prc_high
+5  - [prc++] -> addr_high
+6  - [prc++] -> addr_low
+7  - [stack_ptr++] -> prc_high
+8  - [stack_ptr] -> prc_low
+9  - accumulator -> [addr]
+10 - ++prc
+
+### stack load (POP)
+
+1 - stack_ptr++
+2 - [stack_ptr] -> accumulator
+
+### stack store (PSH)
+
+1 - accumulator -> [stack_ptr--]
+
+### JMP (LOD PRC)
+
+1 - prc_low -> addr_low
+2 - prc_high -> addr_high, ++prc
+3 - [prc] -> prc_low
+4 - [addr] -> prc_high
+
+### no JMP
+
+1 - ++prc
+2 - ++prc
+
+### JSR (PSH PRC, then JMP)
+
+1 - prc_low -> addr_low -> [stack_ptr--]
+2 - prc_high -> addr_high -> [stack_ptr--], ++prc
+3 - [prc] -> prc_low
+4 - [addr] -> prc_high
+
+### RSR (POP PRC)
+
+1 - stack_ptr++
+2 - [stack_ptr++] -> prc_high
+3 - [stack_ptr] -> prc_low
+4 - ++prc
+5 - ++prc
